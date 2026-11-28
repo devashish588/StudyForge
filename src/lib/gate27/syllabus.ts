@@ -1,0 +1,238 @@
+// Official GATE CSE syllabus hierarchy used by the GATE CSE Hub.
+// Topic wording follows the official CS syllabus (Section 1–10) plus the
+// common General Aptitude syllabus. Chapters group official topics for study
+// tracking only; grouping is an app decision, not an official one.
+// Source register: docs/gate/OFFICIAL_SYLLABUS.md
+
+import type { Chapter, Subject, SubjectCode } from "./types";
+
+export const SUBJECTS: Subject[] = [
+  { code: "GA", name: "General Aptitude", short: "GA", section: "General Aptitude", declaredStatus: "Requires consistent practice" },
+  { code: "DM", name: "Discrete Mathematics", short: "Discrete", section: "Engineering Mathematics", declaredStatus: "Needs structured preparation" },
+  { code: "EM", name: "Engineering Mathematics (LA, Calculus, Probability)", short: "Eng. Maths", section: "Engineering Mathematics", declaredStatus: "Weak fundamentals" },
+  { code: "DL", name: "Digital Logic", short: "Digital", section: "Computer Science", declaredStatus: "Remaining syllabus" },
+  { code: "COA", name: "Computer Organization & Architecture", short: "COA", section: "Computer Science", declaredStatus: "Remaining syllabus" },
+  { code: "PDS", name: "Programming & Data Structures", short: "Prog & DS", section: "Computer Science", declaredStatus: "Needs practice" },
+  { code: "ALGO", name: "Algorithms", short: "Algorithms", section: "Computer Science", declaredStatus: "Weak; needs substantial work" },
+  { code: "TOC", name: "Theory of Computation", short: "TOC", section: "Computer Science", declaredStatus: "Remaining syllabus" },
+  { code: "CD", name: "Compiler Design", short: "Compiler", section: "Computer Science", declaredStatus: "Remaining syllabus" },
+  { code: "OS", name: "Operating Systems", short: "OS", section: "Computer Science", declaredStatus: "~80% lectures (unverified)" },
+  { code: "DBMS", name: "Databases", short: "DBMS", section: "Computer Science", declaredStatus: "~80% lectures (unverified)" },
+  { code: "CN", name: "Computer Networks", short: "CN", section: "Computer Science", declaredStatus: "~80% lectures (unverified)" },
+];
+
+export const subjectByCode = (c: string) => SUBJECTS.find((s) => s.code === c);
+
+const ch = (c: Chapter) => c;
+
+export const CHAPTERS: Chapter[] = [
+  // ---------------- General Aptitude ----------------
+  ch({ id: "ga-verbal", subject: "GA", name: "Verbal Aptitude", topics: ["Basic English grammar: tenses, articles, adjectives, prepositions, conjunctions, verb-noun agreement, other parts of speech", "Basic vocabulary: words, idioms, phrases in context", "Reading and comprehension", "Narrative sequencing"], prereqs: [], estHours: 6, foundational: false,
+    keyConcepts: ["Subject–verb agreement with collective nouns and 'either/or'", "Preposition use after common verbs", "Inference vs stated fact in comprehension", "Find the opening/closing sentence first in sequencing"],
+    commonMistakes: ["Picking the option that is true in general but not supported by the passage", "Ignoring tense consistency across a sentence"] }),
+  ch({ id: "ga-quant", subject: "GA", name: "Quantitative Aptitude", topics: ["Data interpretation: bar graphs, pie charts, other graphs representing data", "2- and 3-dimensional plots, maps, and tables", "Numerical computation and estimation: ratios, percentages, powers, exponents and logarithms, permutations and combinations, series", "Mensuration and geometry", "Elementary statistics and probability"], prereqs: [], estHours: 10, foundational: false,
+    keyConcepts: ["Percentage change = (new − old)/old × 100", "Successive changes multiply: (1+a)(1+b) − 1", "log rules: log(ab)=log a+log b, log(a^n)=n log a", "nPr = n!/(n−r)!, nCr = n!/(r!(n−r)!)"],
+    commonMistakes: ["Adding successive percentages instead of multiplying factors", "Reading the wrong axis/unit in a chart"] }),
+  ch({ id: "ga-analytical", subject: "GA", name: "Analytical Aptitude", topics: ["Logic: deduction and induction", "Analogy", "Numerical relations and reasoning"], prereqs: [], estHours: 5, foundational: false,
+    keyConcepts: ["Deduction: conclusion must follow in every case", "Use Venn diagrams for 'some/all/no' statements", "Seating/ordering: fix the most constrained element first"],
+    commonMistakes: ["Treating 'some A are B' as implying 'some A are not B'"] }),
+  ch({ id: "ga-spatial", subject: "GA", name: "Spatial Aptitude", topics: ["Transformation of shapes: translation, rotation, scaling, mirroring, assembling, and grouping", "Paper folding, cutting, and patterns in 2 and 3 dimensions"], prereqs: [], estHours: 4, foundational: false,
+    keyConcepts: ["Track one asymmetric feature through each transformation", "Unfold paper in reverse order of folding; each fold doubles holes"],
+    commonMistakes: ["Confusing a mirror image with a rotation"] }),
+
+  // ---------------- Discrete Mathematics ----------------
+  ch({ id: "dm-logic", subject: "DM", name: "Propositional & First-Order Logic", topics: ["Propositional logic", "First order logic"], prereqs: [], estHours: 8, foundational: true,
+    keyConcepts: ["p → q ≡ ¬p ∨ q; contrapositive ¬q → ¬p is equivalent", "Tautology / contradiction / satisfiable", "¬∀x P(x) ≡ ∃x ¬P(x)", "∀x∃y ≠ ∃y∀x in general (∃y∀x ⇒ ∀x∃y)", "Valid argument: premises ∧ ¬conclusion is unsatisfiable"],
+    commonMistakes: ["Treating converse (q → p) as equivalent", "Wrong scope when pushing negation through nested quantifiers", "Translating 'only if' backwards: 'p only if q' is p → q"] }),
+  ch({ id: "dm-sets", subject: "DM", name: "Sets, Relations & Functions", topics: ["Sets", "Relations", "Functions"], prereqs: [], estHours: 7, foundational: true,
+    keyConcepts: ["Reflexive, symmetric, antisymmetric, transitive, equivalence relations", "Number of relations on n elements = 2^(n²)", "Reflexive relations: 2^(n²−n); symmetric: 2^(n(n+1)/2)", "Injective / surjective / bijective; |A→B| = |B|^|A|", "Equivalence relations ↔ partitions (Bell numbers)"],
+    commonMistakes: ["Assuming antisymmetric means 'not symmetric'", "Counting onto functions without inclusion–exclusion"] }),
+  ch({ id: "dm-posets", subject: "DM", name: "Partial Orders & Lattices", topics: ["Partial orders", "Lattices"], prereqs: ["dm-sets"], estHours: 5, foundational: false,
+    keyConcepts: ["Poset = reflexive + antisymmetric + transitive", "Hasse diagram, maximal/minimal vs greatest/least", "Lattice: every pair has LUB (join) and GLB (meet)", "Distributive and complemented lattices; Boolean algebra"],
+    commonMistakes: ["Confusing maximal with greatest element", "Assuming every lattice is distributive"] }),
+  ch({ id: "dm-groups", subject: "DM", name: "Monoids & Groups", topics: ["Monoids", "Groups"], prereqs: ["dm-sets"], estHours: 5, foundational: false,
+    keyConcepts: ["Semigroup (closure+associative) → monoid (+identity) → group (+inverses) → abelian (+commutative)", "Lagrange: order of subgroup divides order of group", "Cyclic groups; order of an element", "Every group of prime order is cyclic"],
+    commonMistakes: ["Forgetting to check closure", "Assuming every group is abelian"] }),
+  ch({ id: "dm-graphs", subject: "DM", name: "Graph Theory", topics: ["Graphs: connectivity", "Matching", "Colouring"], prereqs: ["dm-sets"], estHours: 8, foundational: true,
+    keyConcepts: ["Handshake: Σdeg = 2|E|", "Tree with n vertices has n−1 edges", "Max edges in simple graph: n(n−1)/2", "Euler: V − E + F = 2 for connected planar graphs; E ≤ 3V − 6", "Chromatic number; bipartite ⇔ no odd cycle ⇔ 2-colourable", "Matching, perfect matching; vertex/edge connectivity"],
+    commonMistakes: ["Applying E ≤ 3V − 6 to graphs with V < 3", "Confusing independent set with vertex cover (they are complements)"] }),
+  ch({ id: "dm-combinatorics", subject: "DM", name: "Combinatorics", topics: ["Combinatorics: counting", "Recurrence relations", "Generating functions"], prereqs: ["dm-sets"], estHours: 9, foundational: true,
+    keyConcepts: ["Sum/product rules; permutations and combinations", "Stars and bars: C(n+r−1, r)", "Inclusion–exclusion; derangements Dn = n! Σ(−1)^k/k!", "Pigeonhole principle", "Linear recurrences via characteristic equation", "Generating functions: 1/(1−x) = Σx^n"],
+    commonMistakes: ["Double counting when order does not matter", "Wrong repeated-root form: (A + Bn)r^n"] }),
+
+  // ---------------- Engineering Mathematics (rest) ----------------
+  ch({ id: "em-la", subject: "EM", name: "Linear Algebra", topics: ["Matrices", "Determinants", "System of linear equations", "Eigenvalues and eigenvectors", "LU decomposition"], prereqs: [], estHours: 8, foundational: true,
+    keyConcepts: ["Rank, consistency: rank(A) = rank([A|b])", "Unique solution iff rank = number of unknowns", "Σλ = trace, Πλ = det", "Eigenvalues of triangular matrix = diagonal entries", "A singular ⇔ det = 0 ⇔ 0 is an eigenvalue", "LU: A = LU with L lower-, U upper-triangular"],
+    commonMistakes: ["Forgetting row swaps change det sign", "Assuming eigenvalues of A+B are sums of eigenvalues"] }),
+  ch({ id: "em-calc", subject: "EM", name: "Calculus", topics: ["Limits, continuity and differentiability", "Maxima and minima", "Mean value theorem", "Integration"], prereqs: [], estHours: 7, foundational: false,
+    keyConcepts: ["L'Hôpital for 0/0 and ∞/∞", "Differentiable ⇒ continuous (not conversely)", "f'(x)=0 and f''(x)<0 ⇒ local max", "Check endpoints for global extrema on closed intervals", "MVT: f'(c) = (f(b) − f(a))/(b − a)", "Definite integrals, by parts, substitution"],
+    commonMistakes: ["Skipping endpoint checks", "Applying L'Hôpital to non-indeterminate forms"] }),
+  ch({ id: "em-prob", subject: "EM", name: "Probability & Statistics", topics: ["Random variables", "Uniform, normal, exponential, Poisson and binomial distributions", "Mean, median, mode and standard deviation", "Conditional probability and Bayes theorem"], prereqs: ["dm-combinatorics"], estHours: 9, foundational: true,
+    keyConcepts: ["P(A|B) = P(A∩B)/P(B)", "Bayes: P(A|B) = P(B|A)P(A)/P(B)", "E[X] linear; Var(X) = E[X²] − (E[X])²", "Binomial: mean np, var np(1−p)", "Poisson(λ): mean = var = λ", "Exponential(λ): mean 1/λ, memoryless", "Uniform(a,b): mean (a+b)/2, var (b−a)²/12"],
+    commonMistakes: ["Confusing P(A|B) with P(B|A)", "Treating dependent events as independent", "Using SD where variance is asked"] }),
+
+  // ---------------- Digital Logic ----------------
+  ch({ id: "dl-boolean", subject: "DL", name: "Boolean Algebra & Minimisation", topics: ["Boolean algebra", "Minimization: algebraic technique", "Minimization: Karnaugh map", "Minimization: tabular method"], note: "2027 names the three minimisation techniques explicitly", prereqs: [], estHours: 6, foundational: true,
+    keyConcepts: ["De Morgan, consensus theorem", "SOP/POS, minterms/maxterms", "K-map grouping in powers of 2 with wrap-around", "Prime implicants and essential prime implicants", "Number of Boolean functions of n variables = 2^(2^n)"],
+    commonMistakes: ["Missing corner/wrap-around groups", "Treating don't-cares as mandatory 1s"] }),
+  ch({ id: "dl-comb", subject: "DL", name: "Combinational Circuit Design", topics: ["Design of combinational circuits"], note: "2027 adds 'Design of'", prereqs: ["dl-boolean"], estHours: 5, foundational: false,
+    keyConcepts: ["Half/full adder; ripple-carry delay", "MUX as universal function generator (2^n:1 MUX for n vars)", "Decoders, encoders, comparators", "NAND/NOR universality"],
+    commonMistakes: ["Ignoring propagation delay accumulation in ripple adders"] }),
+  ch({ id: "dl-seq", subject: "DL", name: "Sequential Circuit Design", topics: ["Design of sequential circuits"], note: "2027 adds 'Design of'", prereqs: ["dl-comb"], estHours: 6, foundational: false,
+    keyConcepts: ["SR, D, JK, T flip-flop characteristic equations", "JK: Q+ = JQ' + K'Q; T: Q+ = T ⊕ Q", "Synchronous vs asynchronous (ripple) counters", "Mod-N counter needs ⌈log2 N⌉ flip-flops", "State tables and state minimisation"],
+    commonMistakes: ["Mixing up excitation table and characteristic table"] }),
+  ch({ id: "dl-number", subject: "DL", name: "Number Representation & Arithmetic", topics: ["Number representation", "Arithmetic: fixed point", "Arithmetic: floating point"], prereqs: [], estHours: 5, foundational: true,
+    keyConcepts: ["n-bit 2's complement range: −2^(n−1) to 2^(n−1)−1", "Overflow when adding same-sign numbers yields opposite sign", "IEEE 754 single: 1 sign, 8 exponent (bias 127), 23 mantissa", "IEEE 754 double: 1, 11 (bias 1023), 52", "Base conversion"],
+    commonMistakes: ["Forgetting the implicit leading 1 in normalised IEEE numbers", "Wrong bias"] }),
+
+  // ---------------- COA ----------------
+  ch({ id: "coa-isa", subject: "COA", name: "Instruction Set & Addressing Modes", topics: ["Instruction set", "Addressing modes"], prereqs: ["dl-number"], estHours: 4, foundational: true,
+    keyConcepts: ["Immediate, direct, indirect, register, register-indirect, indexed, base, relative, auto-increment", "Instruction format: opcode + operand fields; bits needed = ⌈log2(count)⌉", "Expanding opcodes"],
+    commonMistakes: ["Counting memory references for indirect addressing incorrectly"] }),
+  ch({ id: "coa-control", subject: "COA", name: "ALU & Control Unit Design", topics: ["Design of arithmetic and logic unit (ALU)", "Design of control unit: hardwired", "Design of control unit: microprogrammed"], prereqs: ["coa-isa", "dl-comb"], estHours: 5, note: "2027 replaces 'ALU, data-path and control unit' with ALU design + hardwired/microprogrammed control design", foundational: false,
+    keyConcepts: ["Hardwired vs microprogrammed control", "Horizontal (one bit per signal) vs vertical (encoded) microinstructions", "Control word size and control-memory size calculations"],
+    commonMistakes: ["Forgetting next-address field bits in microinstruction size"] }),
+  ch({ id: "coa-memory", subject: "COA", name: "Memory Interfacing, Hierarchy & Cache", topics: ["Memory interfacing", "Memory hierarchy: performance", "Cache memory mapping"], note: "2027 adds memory interfacing and cache mapping/performance; drops 'main memory and secondary storage' wording", prereqs: ["coa-isa"], estHours: 9, foundational: true,
+    keyConcepts: ["Address = tag | index | offset", "Direct mapped: index bits = log2(#lines)", "k-way set associative: index bits = log2(#sets)", "Hierarchical AMAT = h·tc + (1−h)(tc + tm) or simultaneous h·tc + (1−h)tm (read question)", "Write-through vs write-back; tag directory size", "Memory interfacing: chips needed = total/chip capacity"],
+    commonMistakes: ["Using lines instead of sets for set-associative index", "Mixing simultaneous vs hierarchical access formulas", "Forgetting valid/dirty bits in tag-directory size"] }),
+  ch({ id: "coa-io", subject: "COA", name: "I/O Interface, Interrupts & DMA", topics: ["I/O interface: interrupt", "I/O interface: DMA"], prereqs: ["coa-memory"], estHours: 3, foundational: false,
+    keyConcepts: ["Programmed I/O vs interrupt-driven vs DMA", "DMA burst vs cycle-stealing; % CPU blocked = transfer time / total", "Interrupt latency and service overhead"],
+    commonMistakes: ["Unit mismatches (bytes vs bits, ms vs µs)"] }),
+  ch({ id: "coa-pipeline", subject: "COA", name: "Instruction Pipelining", topics: ["Instruction pipelining", "Pipeline hazards"], prereqs: ["coa-isa"], estHours: 6, foundational: false,
+    keyConcepts: ["k-stage, n instructions: (k + n − 1) cycles (ideal)", "Cycle time = max stage delay + latch delay", "Speedup = non-pipelined time / pipelined time", "Structural, data (RAW/WAR/WAW), control hazards", "Operand forwarding reduces stalls; branch penalty"],
+    commonMistakes: ["Using average stage delay instead of max", "Forgetting buffer/latch delay"] }),
+
+  // ---------------- Programming & Data Structures ----------------
+  ch({ id: "pds-c", subject: "PDS", name: "Programming in C", topics: ["Programming in C"], prereqs: [], estHours: 10, foundational: true,
+    keyConcepts: ["Pointers, pointer arithmetic, arrays vs pointers", "Static vs automatic storage; scope and lifetime", "Call by value (C only) — simulate reference with pointers", "Operator precedence, pre/post increment, short-circuit evaluation", "Strings and the terminating '\\0'"],
+    commonMistakes: ["Assuming sizeof(array parameter) gives array size", "Sequence-point/undefined-behaviour traps", "Forgetting static variables keep value across calls"] }),
+  ch({ id: "pds-recursion", subject: "PDS", name: "Recursion", topics: ["Recursion"], prereqs: ["pds-c"], estHours: 5, foundational: true,
+    keyConcepts: ["Base case + progress towards it", "Draw the recursion tree; count calls", "Activation records on the stack", "Tail recursion"],
+    commonMistakes: ["Printing order: before vs after the recursive call", "Missing a base case → infinite recursion"] }),
+  ch({ id: "pds-linear", subject: "PDS", name: "Arrays, Stacks, Queues & Linked Lists", topics: ["Arrays", "Stacks", "Queues", "Linked lists"], prereqs: ["pds-c"], estHours: 8, foundational: true,
+    keyConcepts: ["Row-major address: base + ((i·n) + j)·size", "Stack: LIFO; infix→postfix; postfix evaluation", "Queue with circular array: (rear+1) % n == front ⇒ full", "Queue using two stacks; amortised costs", "Linked list insertion/deletion/reversal pointer updates"],
+    commonMistakes: ["Off-by-one in circular-queue full/empty conditions", "Losing the rest of the list during reversal"] }),
+  ch({ id: "pds-trees", subject: "PDS", name: "Trees, BSTs & Binary Heaps", topics: ["Trees", "Binary search trees", "Binary heaps"], prereqs: ["pds-linear", "pds-recursion"], estHours: 9, foundational: true,
+    keyConcepts: ["Pre/in/post/level-order traversals; inorder of BST is sorted", "Max nodes at height h: 2^(h+1) − 1", "n nodes ⇒ n+1 null pointers; leaves = internal(deg 2) + 1", "Number of BSTs with n keys = Catalan(n) = C(2n,n)/(n+1)", "Heap: array index i → children 2i+1, 2i+2 (0-based)", "Build-heap O(n); insert/delete O(log n)"],
+    commonMistakes: ["Height defined with nodes vs edges — read the question", "Assuming heap arrays are sorted"] }),
+  ch({ id: "pds-graphs", subject: "PDS", name: "Graphs (Data Structure)", topics: ["Graphs"], prereqs: ["pds-linear"], estHours: 3, foundational: false,
+    keyConcepts: ["Adjacency matrix O(V²) vs adjacency list O(V+E)", "Directed vs undirected; degree sums"],
+    commonMistakes: ["Using matrix costs for list-based algorithms"] }),
+
+  // ---------------- Algorithms ----------------
+  ch({ id: "algo-complexity", subject: "ALGO", name: "Asymptotic Complexity & Recurrences", topics: ["Asymptotic worst case time and space complexity"], prereqs: ["pds-recursion"], estHours: 7, foundational: true,
+    keyConcepts: ["O, Ω, Θ, o, ω definitions", "log n < n^ε < n < n log n < n² < 2^n < n! < n^n", "Master theorem: T(n) = aT(n/b) + f(n), compare f(n) with n^(log_b a)", "Substitution and recursion-tree methods", "Loop analysis: nested dependent loops → sum"],
+    commonMistakes: ["Applying master theorem when a or b is not constant", "Ignoring the log factor in case 2"] }),
+  ch({ id: "algo-search-sort", subject: "ALGO", name: "Searching & Sorting", topics: ["Searching", "Sorting"], prereqs: ["algo-complexity", "pds-linear"], estHours: 7, foundational: true,
+    keyConcepts: ["Binary search O(log n) on sorted input", "Insertion sort: O(n) best, O(n²) worst; adaptive", "Merge sort Θ(n log n), stable, O(n) extra space", "Quick sort: O(n²) worst (sorted input + first pivot), O(n log n) average", "Heap sort O(n log n), not stable", "Comparison sort lower bound Ω(n log n)", "Counting/radix sort linear for bounded keys"],
+    commonMistakes: ["Calling quicksort stable", "Forgetting comparisons vs swaps distinction"] }),
+  ch({ id: "algo-hashing", subject: "ALGO", name: "Hashing", topics: ["Hashing"], prereqs: ["pds-linear"], estHours: 3, foundational: false,
+    keyConcepts: ["Chaining vs open addressing", "Linear probing h(k,i) = (h(k)+i) mod m; primary clustering", "Quadratic probing; double hashing", "Load factor α = n/m; expected chain length α"],
+    commonMistakes: ["Forgetting wrap-around in probing", "Deletions in open addressing need tombstones"] }),
+  ch({ id: "algo-greedy", subject: "ALGO", name: "Greedy Algorithms", topics: ["Algorithm design techniques: greedy"], prereqs: ["algo-complexity"], estHours: 5, foundational: false,
+    keyConcepts: ["Greedy-choice property + optimal substructure", "Activity selection (earliest finish)", "Fractional knapsack (value/weight)", "Huffman coding: merge two smallest", "Job sequencing with deadlines"],
+    commonMistakes: ["Using greedy for 0/1 knapsack"] }),
+  ch({ id: "algo-dp", subject: "ALGO", name: "Dynamic Programming", topics: ["Algorithm design techniques: dynamic programming"], prereqs: ["algo-complexity", "pds-recursion"], estHours: 9, foundational: false,
+    keyConcepts: ["Overlapping subproblems + optimal substructure", "LCS: O(mn)", "0/1 knapsack: O(nW) pseudo-polynomial", "Matrix chain multiplication: O(n³)", "Floyd–Warshall O(V³); Bellman–Ford as DP", "Fill order follows dependency of subproblems"],
+    commonMistakes: ["Wrong base row/column initialisation", "Calling O(nW) polynomial"] }),
+  ch({ id: "algo-dnc", subject: "ALGO", name: "Divide & Conquer", topics: ["Algorithm design techniques: divide and conquer"], prereqs: ["algo-complexity"], estHours: 4, foundational: false,
+    keyConcepts: ["Divide, conquer, combine; recurrence from structure", "Merge sort, quick sort, binary search", "Max–min in 3n/2 − 2 comparisons", "Strassen: T(n) = 7T(n/2) + O(n²) = O(n^2.81)"],
+    commonMistakes: ["Forgetting the combine step cost"] }),
+  ch({ id: "algo-graph", subject: "ALGO", name: "Graph Algorithms", topics: ["Graph traversals", "Minimum spanning trees", "Shortest paths"], prereqs: ["pds-graphs", "algo-greedy"], estHours: 10, foundational: true,
+    keyConcepts: ["BFS/DFS O(V+E); BFS gives unweighted shortest paths", "DFS edge types; topological sort on DAGs", "Kruskal O(E log E); Prim O(E log V) with binary heap", "Unique MST if all edge weights distinct", "Dijkstra fails with negative edges; Bellman–Ford O(VE) detects negative cycles", "Floyd–Warshall all-pairs O(V³)"],
+    commonMistakes: ["Running Dijkstra on negative edges", "Assuming DFS gives shortest paths"] }),
+
+  // ---------------- Theory of Computation ----------------
+  ch({ id: "toc-regular", subject: "TOC", name: "Regular Languages & Finite Automata", topics: ["Regular expressions and finite automata", "Regular languages", "Pumping lemma (regular languages)"], prereqs: ["dm-sets"], estHours: 9, foundational: true,
+    keyConcepts: ["DFA ≡ NFA ≡ ε-NFA ≡ regular expression", "Subset construction: up to 2^n DFA states", "Minimal DFA via state equivalence", "Closure: union, intersection, complement, concatenation, star, reversal, homomorphism", "Pumping lemma proves non-regularity (cannot prove regularity)"],
+    commonMistakes: ["Forgetting the dead state when counting minimal DFA states", "Assuming every subset of a regular language is regular"] }),
+  ch({ id: "toc-cfl", subject: "TOC", name: "Context-Free Grammars & PDA", topics: ["Context-free grammars and push-down automata", "Context-free languages", "Pumping lemma (context-free languages)"], prereqs: ["toc-regular"], estHours: 8, foundational: false,
+    keyConcepts: ["CFL closed under union, concatenation, star; NOT intersection/complement", "CFL ∩ regular = CFL", "DPDA languages ⊂ NPDA languages", "{aⁿbⁿ} CFL, {aⁿbⁿcⁿ} not CFL", "Ambiguity is undecidable in general"],
+    commonMistakes: ["Assuming CFLs are closed under intersection"] }),
+  ch({ id: "toc-tm", subject: "TOC", name: "Turing Machines & Undecidability", topics: ["Turing machines", "Undecidability"], prereqs: ["toc-cfl"], estHours: 6, foundational: false,
+    keyConcepts: ["Recursive (decidable) ⊂ recursively enumerable", "L and complement both RE ⇒ L recursive", "Halting problem undecidable", "Rice's theorem: non-trivial semantic properties of RE languages are undecidable", "Decidable for CFG: emptiness, membership; undecidable: equivalence, ambiguity"],
+    commonMistakes: ["Applying Rice's theorem to syntactic properties of the machine"] }),
+
+  // ---------------- Compiler Design ----------------
+  ch({ id: "cd-lexical", subject: "CD", name: "Lexical Analysis", topics: ["Lexical analysis"], prereqs: ["toc-regular"], estHours: 3, foundational: false,
+    keyConcepts: ["Tokens, lexemes, patterns", "Longest-match and rule-priority", "Counting tokens in a C fragment"],
+    commonMistakes: ["Counting comments/whitespace as tokens"] }),
+  ch({ id: "cd-parsing", subject: "CD", name: "Parsing", topics: ["Parsing"], prereqs: ["toc-cfl", "cd-lexical"], estHours: 9, foundational: true,
+    keyConcepts: ["FIRST and FOLLOW sets", "LL(1): no left recursion, no common prefixes, table without conflicts", "LR(0) ⊂ SLR(1) ⊂ LALR(1) ⊂ CLR(1) in power", "LALR may introduce R/R conflicts but not new S/R conflicts relative to CLR", "Handle, viable prefix; shift/reduce conflicts"],
+    commonMistakes: ["Forgetting $ in FOLLOW of start symbol", "Using FIRST instead of FOLLOW for ε-productions in LL(1) table"] }),
+  ch({ id: "cd-sdt", subject: "CD", name: "Syntax-Directed Translation", topics: ["Syntax directed translation"], prereqs: ["cd-parsing"], estHours: 4, foundational: false,
+    keyConcepts: ["Synthesized vs inherited attributes", "S-attributed ⊂ L-attributed", "Evaluate SDT by annotated parse tree, bottom-up"],
+    commonMistakes: ["Wrong evaluation order for actions placed mid-production"] }),
+  ch({ id: "cd-runtime", subject: "CD", name: "Runtime Environments", topics: ["Runtime environments"], prereqs: ["pds-recursion"], estHours: 3, foundational: false,
+    keyConcepts: ["Activation records; static vs dynamic links", "Static vs dynamic scoping", "Stack vs heap allocation"],
+    commonMistakes: ["Mixing static and dynamic scope resolution"] }),
+  ch({ id: "cd-icg", subject: "CD", name: "Intermediate Code Generation", topics: ["Intermediate code generation"], prereqs: ["cd-sdt"], estHours: 3, foundational: false,
+    keyConcepts: ["Three-address code; quadruples/triples", "SSA form: each variable assigned once", "DAG for expressions; basic blocks and leaders"],
+    commonMistakes: ["Missing leaders after jump targets"] }),
+  ch({ id: "cd-optimisation", subject: "CD", name: "Code Optimisation & Data Flow", topics: ["Local optimisation", "Data flow analysis: constant propagation", "Data flow analysis: liveness analysis", "Data flow analysis: common sub expression elimination"], prereqs: ["cd-icg"], estHours: 5, foundational: false,
+    keyConcepts: ["Liveness: backward analysis, IN = USE ∪ (OUT − DEF)", "Constant propagation: forward analysis", "Available expressions for CSE", "DAG-based local optimisation"],
+    commonMistakes: ["Running liveness forward"] }),
+
+  // ---------------- Operating Systems ----------------
+  ch({ id: "os-process", subject: "OS", name: "System Calls, Processes, Threads & IPC", topics: ["System calls", "Processes", "Threads", "Inter-process communication"], prereqs: [], estHours: 5, foundational: true,
+    keyConcepts: ["n fork() calls in sequence ⇒ 2^n processes (2^n − 1 children)", "User vs kernel threads; what threads share (code, data, files) vs own (stack, registers)", "Process states and transitions; context switch", "IPC: shared memory vs message passing"],
+    commonMistakes: ["Counting fork outputs without tracing each branch"] }),
+  ch({ id: "os-sync", subject: "OS", name: "Concurrency & Synchronisation", topics: ["Concurrency and synchronization"], prereqs: ["os-process"], estHours: 7, foundational: true,
+    keyConcepts: ["Critical section: mutual exclusion, progress, bounded waiting", "Peterson's solution; test-and-set", "Counting/binary semaphores; P/V", "Producer–consumer, readers–writers, dining philosophers", "Final value ranges of shared variables under interleaving"],
+    commonMistakes: ["Assuming x++ is atomic", "Wrong semaphore order causing deadlock"] }),
+  ch({ id: "os-deadlock", subject: "OS", name: "Deadlock", topics: ["Deadlock"], prereqs: ["os-sync"], estHours: 4, foundational: false,
+    keyConcepts: ["Four conditions: mutual exclusion, hold & wait, no preemption, circular wait", "Banker's algorithm: Need = Max − Allocation; safe sequence", "Minimum resources to guarantee no deadlock: Σ(maxᵢ − 1) + 1"],
+    commonMistakes: ["Treating unsafe state as deadlock"] }),
+  ch({ id: "os-cpu-sched", subject: "OS", name: "CPU Scheduling", topics: ["CPU scheduling"], prereqs: ["os-process"], estHours: 5, foundational: true,
+    keyConcepts: ["FCFS, SJF, SRTF, RR, priority", "TAT = CT − AT; WT = TAT − BT; RT = first run − AT", "SRTF gives minimum average waiting time", "RR quantum trade-offs; context-switch overhead"],
+    commonMistakes: ["Preemption tie-breaking rules — read the question", "Forgetting idle CPU time"] }),
+  ch({ id: "os-memory", subject: "OS", name: "Memory Management & Virtual Memory", topics: ["Memory management", "Virtual memory"], prereqs: ["coa-memory"], estHours: 9, foundational: true,
+    keyConcepts: ["Page table size = #pages × PTE size", "Multi-level paging: each level fits a page", "EMAT with TLB: h(t + m) + (1−h)(t + (k+1)m)", "Page-fault service time EAT", "FIFO (Belady's anomaly), LRU, Optimal", "Thrashing; working set"],
+    commonMistakes: ["Forgetting the TLB lookup time on a miss", "Mixing bits and bytes for page-table entries"] }),
+  ch({ id: "os-fs-io", subject: "OS", name: "File Systems & I/O Scheduling", topics: ["File systems", "I/O scheduling"], prereqs: ["os-memory"], estHours: 5, foundational: false,
+    keyConcepts: ["Inode: direct + single/double/triple indirect; max file size", "Contiguous, linked, indexed allocation", "Disk scheduling: FCFS, SSTF, SCAN, C-SCAN, LOOK, C-LOOK; head movement", "Disk access time = seek + rotational latency + transfer"],
+    commonMistakes: ["Counting SCAN to disk end vs LOOK to last request"] }),
+
+  // ---------------- DBMS ----------------
+  ch({ id: "db-er", subject: "DBMS", name: "ER Model, Relational Model & Integrity", topics: ["ER-model", "Relational model", "Integrity constraints"], prereqs: [], estHours: 4, foundational: true,
+    keyConcepts: ["Entity, relationship, cardinality and participation", "Minimum tables for ER diagrams (1:1, 1:N, M:N, weak entities)", "Super key, candidate key, primary key, foreign key", "Referential integrity: ON DELETE CASCADE / SET NULL"],
+    commonMistakes: ["Merging tables incorrectly for total vs partial participation"] }),
+  ch({ id: "db-query", subject: "DBMS", name: "Relational Algebra, TRC & SQL", topics: ["Relational algebra", "Tuple calculus", "SQL"], prereqs: ["db-er"], estHours: 8, foundational: true,
+    keyConcepts: ["σ, π, ×, ⋈, ∪, −, ÷ (division = 'for all')", "Natural join on common attributes; outer joins", "SQL: GROUP BY/HAVING, NULL semantics, nested and correlated subqueries", "COUNT(*) vs COUNT(col) with NULLs", "Safe TRC expressions"],
+    commonMistakes: ["Projection removes duplicates in RA but SQL keeps them", "NULL comparisons are UNKNOWN, not false"] }),
+  ch({ id: "db-normal", subject: "DBMS", name: "Functional Dependencies & Normal Forms", topics: ["Normal forms"], prereqs: ["db-er"], estHours: 7, foundational: true,
+    keyConcepts: ["Attribute closure X⁺; candidate keys", "Armstrong's axioms; minimal cover", "1NF → 2NF (no partial dep.) → 3NF → BCNF (every determinant a superkey)", "3NF allows X → A if A is prime", "Lossless join: R1 ∩ R2 → R1 or → R2", "Dependency preservation; BCNF may lose it"],
+    commonMistakes: ["Forgetting a key attribute can still violate BCNF", "Checking lossless join without the common-attribute key test"] }),
+  ch({ id: "db-file-index", subject: "DBMS", name: "File Organisation, Indexing & B/B+ Trees", topics: ["File organization", "Indexing (e.g., B and B+ trees)"], prereqs: ["db-er", "pds-trees"], estHours: 6, foundational: false,
+    keyConcepts: ["Blocking factor = ⌊block size / record size⌋", "Primary, clustering, secondary indexes; dense vs sparse", "B+ tree order from block size: p·ptr + (p−1)·key ≤ block", "Index levels = ⌈log_fanout(#entries)⌉", "B+ leaves linked; data only at leaves"],
+    commonMistakes: ["Mixing leaf order and internal order", "Floor vs ceiling in fan-out calculations"] }),
+  ch({ id: "db-txn", subject: "DBMS", name: "Transactions & Concurrency Control", topics: ["Transactions and concurrency control"], prereqs: ["db-query"], estHours: 7, foundational: true,
+    keyConcepts: ["ACID", "Conflict serializability via precedence graph (acyclic)", "View serializability (includes blind writes)", "Recoverable, cascadeless, strict schedules", "2PL ⇒ conflict serializable; strict 2PL avoids cascading aborts", "Timestamp ordering, Thomas write rule"],
+    commonMistakes: ["Calling 2PL deadlock-free", "Missing edges for write–write conflicts"] }),
+
+  // ---------------- Computer Networks ----------------
+  ch({ id: "cn-basics", subject: "CN", name: "Layering, Switching & Performance", topics: ["Principles of layering", "Basics of switching: circuit, packet and virtual circuit", "Performance metrics"], prereqs: [], estHours: 4, foundational: true, note: "2027 drops explicit OSI/TCP-IP stack wording; adds performance metrics",
+    keyConcepts: ["Why layering: encapsulation, each layer serves the one above", "Transmission delay = L/R; propagation delay = d/s", "Store-and-forward over k links", "Throughput, bandwidth-delay product"],
+    commonMistakes: ["Unit confusion: KB = 1024 vs 1000; bits vs bytes"] }),
+  ch({ id: "cn-dll", subject: "CN", name: "Data Link Layer: Error Detection, MAC & Ethernet", topics: ["Data link layer: error detection", "Medium Access Control", "Ethernet"], prereqs: ["cn-basics"], estHours: 6, foundational: true, note: "2027 drops framing and Ethernet bridging",
+    keyConcepts: ["CRC: append r zeros, divide by generator (mod-2)", "Hamming distance d detects d−1, corrects ⌊(d−1)/2⌋", "Stop-and-wait efficiency = 1/(1+2a), a = Tp/Tt", "GBN window ≤ 2^k − 1; SR window ≤ 2^(k−1)", "CSMA/CD min frame: L ≥ 2·Tp·R", "Ethernet frame: 64-byte minimum, 1500-byte max payload"],
+    commonMistakes: ["Forgetting the factor 2 (round trip) in CSMA/CD", "Using sequence-number bits incorrectly for window sizes"] }),
+  ch({ id: "cn-routing", subject: "CN", name: "Routing (Distance Vector & Link State)", topics: ["Distance vector routing", "Link state routing"], note: "2027 drops shortest-path and flooding as separate items", prereqs: ["cn-basics", "algo-graph"], estHours: 4, foundational: false,
+    keyConcepts: ["DV: Bellman–Ford, count-to-infinity, split horizon", "LS: flooding + Dijkstra (OSPF)", "Routing table after one exchange round"],
+    commonMistakes: ["Updating with stale neighbour vectors"] }),
+  ch({ id: "cn-ip", subject: "CN", name: "IPv4: Fragmentation, CIDR & NAT", topics: ["IPv4: fragmentation", "CIDR notation", "Network Address Translation"], prereqs: ["cn-basics"], estHours: 6, foundational: true, note: "2027 drops ARP/DHCP/ICMP and general IP addressing wording",
+    keyConcepts: ["Subnet hosts = 2^(32−prefix) − 2", "Longest-prefix match forwarding", "Fragment offset in 8-byte units; payload per fragment multiple of 8", "MF flag; header 20–60 bytes; TTL", "NAT maps private (IP, port) to public (IP, port)"],
+    commonMistakes: ["Forgetting offset unit is 8 bytes", "Including the header in fragment data size"] }),
+  ch({ id: "cn-transport", subject: "CN", name: "TCP: Flow & Congestion Control, Socket API", topics: ["TCP: flow control", "TCP: congestion control", "Socket API"], note: "2027 drops UDP; adds socket API", prereqs: ["cn-ip"], estHours: 6, foundational: true,
+    keyConcepts: ["TCP slow start doubles cwnd per RTT until ssthresh; then +1 MSS per RTT", "On timeout: ssthresh = cwnd/2, cwnd = 1 MSS (Tahoe)", "Sequence-number wrap-around time", "Three-way handshake; SYN/FIN consume one sequence number", "Socket API order: socket, bind, listen, accept / connect"],
+    commonMistakes: ["Off-by-one RTT counting in slow start", "Forgetting the receiver window limits sending"] }),
+  ch({ id: "cn-app", subject: "CN", name: "DNS & HTTP", topics: ["DNS", "HTTP"], prereqs: ["cn-transport"], estHours: 2, foundational: false, note: "2027 drops SMTP, FTP and Email",
+    keyConcepts: ["DNS hierarchy: root, TLD, authoritative; recursive vs iterative resolution", "HTTP persistent vs non-persistent: RTT counting", "HTTP with/without pipelining; parallel connections"],
+    commonMistakes: ["Counting RTTs for non-persistent HTTP without per-object TCP setup"] }),
+];
+
+export const chapterById = (id: string) => CHAPTERS.find((c) => c.id === id);
+export const chaptersOf = (s: SubjectCode | string) => CHAPTERS.filter((c) => c.subject === s);
+
+/** Official subject list → app chapters, used by the syllabus coverage test. */
+export const OFFICIAL_TOPIC_COUNT = CHAPTERS.reduce((n, c) => n + c.topics.length, 0);

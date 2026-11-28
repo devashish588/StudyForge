@@ -29,7 +29,8 @@ import {
   X,
   MoreHorizontal,
   GraduationCap,
-  CurlyBraces
+  CurlyBraces,
+  Target
 } from "lucide-react";
 import CommandPalette from "@/components/ui/CommandPalette";
 import TimerModal from "@/components/ui/TimerModal";
@@ -42,6 +43,7 @@ const mainNav = [
   { name: "Dashboard", href: "/dashboard", icon: LayoutDashboard },
   { name: "Roadmap", href: "/roadmap", icon: Map },
   { name: "GATE 2027", href: "/gate", icon: BookOpen },
+  { name: "GATE CSE Hub", href: "/gate-hub", icon: Target },
   { name: "AI Engineering", href: "/ai-engineering", icon: Brain },
   { name: "Software Engineering", href: "/software-engineering", icon: Server },
   { name: "DSA", href: "/dsa", icon: CurlyBraces },
@@ -69,6 +71,7 @@ const PAGE_LABELS: Record<string, string> = {
   "/dashboard": "Dashboard",
   "/roadmap": "Roadmap",
   "/gate": "GATE 2027",
+  "/gate-hub": "GATE CSE Hub",
   "/ai-engineering": "AI Engineering",
   "/software-engineering": "Software Engineering",
   "/dsa": "DSA",
@@ -89,6 +92,7 @@ const PAGE_LABELS: Record<string, string> = {
 
 function pageLabel(pathname: string): string {
   if (PAGE_LABELS[pathname]) return PAGE_LABELS[pathname];
+  if (pathname.startsWith("/gate-hub/")) return "GATE CSE Hub";
   if (pathname.startsWith("/gate/")) return "GATE Subject";
   if (pathname.startsWith("/roadmap/")) return "Roadmap Task";
   if (pathname.startsWith("/projects/")) return "Project";
@@ -102,12 +106,13 @@ const bottomTabs = [
   { name: "Review", href: "/revision", icon: Repeat },
 ];
 
-const LEARN_PATHS = ["/learn", "/gate", "/ai-engineering", "/software-engineering", "/dsa", "/roadmap", "/practice"];
+const LEARN_PATHS = ["/learn", "/gate", "/gate-hub", "/ai-engineering", "/software-engineering", "/dsa", "/roadmap", "/practice"];
 
 const moreItems = [
   { name: "Dashboard", href: "/dashboard", icon: LayoutDashboard },
   { name: "Roadmap", href: "/roadmap", icon: Map },
   { name: "GATE 2027", href: "/gate", icon: BookOpen },
+  { name: "GATE CSE Hub", href: "/gate-hub", icon: Target },
   { name: "AI Engineering", href: "/ai-engineering", icon: Brain },
   { name: "Software Engineering", href: "/software-engineering", icon: Server },
   { name: "DSA", href: "/dsa", icon: CurlyBraces },
@@ -245,7 +250,7 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
         {/* Nav Links — primary */}
         <nav className="flex-1 space-y-1" aria-label="Primary">
           {mainNav.map((item) => {
-            const isActive = pathname === item.href || (item.href !== "/dashboard" && pathname.startsWith(item.href));
+            const isActive = pathname === item.href || (item.href !== "/dashboard" && pathname.startsWith(item.href + "/"));
             const Icon = item.icon;
             return (
               <Link
